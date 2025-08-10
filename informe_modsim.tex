@@ -1,0 +1,57 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{float}
+\geometry{left=2.5cm,right=2.5cm,top=3cm,bottom=3cm}
+\sisetup{output-decimal-marker={.}}
+
+% Inyectados por Python:
+\input{build/generated_stats.tex}       % \StdMeans \ConstRechazo
+
+\title{Bootstrapping y Simulación: TI, LCG y Aceptación--Rechazo}
+\author{CC2017 -- Modelación y Simulación}
+\date{08 de agosto de 2025}
+
+\begin{document}
+\maketitle
+
+\section{Datos y método}
+Set: $\{2,6,5,9,5,5,5,4,2,2\}$. Probabilidades:
+$[0.18,0.03,0.11,0.16,0.08,0.04,0.07,0.03,0.02,0.28]$.
+Se aplica transformada inversa, bootstrapping de la media, discretización en 5 rangos
+y Aceptación--Rechazo con LCG.
+
+\section{Resultados}
+Desviación estándar de las medias bootstrap: $\mathbf{\StdMeans}$.
+Constante de rechazo: $\mathbf{\ConstRechazo}$.
+
+\subsection{Histograma de medias}
+\begin{figure}[H]\centering
+  \includegraphics[width=.8\linewidth]{build/hist_bootstrap.png}
+  \caption{Distribución de medias (Bootstrapping).}
+\end{figure}
+
+\subsection{Discretización en 5 rangos}
+\begin{center}
+\input{build/generated_bins_table.tex}
+\end{center}
+
+\subsection{PMF y CDF (A\&R)}
+\begin{figure}[H]\centering
+  \includegraphics[width=.8\linewidth]{build/pmf_ar.png}
+  \caption{PMF estimada (A\&R con LCG).}
+\end{figure}
+
+\begin{figure}[H]\centering
+  \includegraphics[width=.8\linewidth]{build/cdf_ar.png}
+  \caption{CDF estimada (A\&R con LCG).}
+\end{figure}
+
+\end{document}

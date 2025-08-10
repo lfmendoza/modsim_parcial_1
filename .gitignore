@@ -1,0 +1,9 @@
+build/
+*.aux
+*.log
+*.out
+*.toc
+*.pdf
+__pycache__/
+*.pyc
+.venv/
